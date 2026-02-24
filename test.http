@@ -1,0 +1,92 @@
+### Register User - Successful
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "name": "Adam Richard",
+  "password": "richard_567",
+  "gender": "male",
+  "location": "Detroit"
+}
+
+### Register User - User already exists
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "name": "Adam Richard",
+  "password": "newpass123",
+  "gender": "male",
+  "location": "Detroit"
+}
+
+### Register User - Password too short
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "new_user_10",
+  "name": "New User 1",
+  "password": "ab",
+  "gender": "female",
+  "location": "Mumbai"
+}
+
+### Login - Successful
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "password": "richard_567"
+}
+
+### Login - Invalid User
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "non_existent",
+  "password": "random"
+}
+
+### Login - Invalid Password
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "password": "wrong_pass"
+}
+
+### Change Password - Successful
+PUT http://localhost:3000/change-password
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "oldPassword": "richard_567",
+  "newPassword": "richard@123"
+}
+
+### Change Password - Invalid Current Password
+PUT http://localhost:3000/change-password
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "oldPassword": "wrong_pass",
+  "newPassword": "new_secure"
+}
+
+### Change Password - Password Too Short
+PUT http://localhost:3000/change-password
+Content-Type: application/json
+
+{
+  "username": "adam_richard",
+  "oldPassword": "richard@123",
+  "newPassword": "abc"
+}
